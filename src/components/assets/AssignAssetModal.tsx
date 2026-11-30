@@ -131,7 +131,7 @@ export function AssignAssetModal({
               <UserCheck className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-slate-900 dark:text-white text-base">Assign</h3>
+              <h3 className="font-bold text-slate-900 dark:text-white text-base">Hand over</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">{asset.name} ({asset.assetTag})</p>
             </div>
           </div>
