@@ -11,4 +11,4 @@ keywords: qr, label, sticker, print, scan
 
 1. Open the asset and click **QR label**.
 2. **Print label** [[1]], or **Download PNG** [[2]] to print it later.
-3. Stick it on the asset. Scanning it with a phone opens the asset's page (after signing in).
+3. Stick it on the asset. Scanning it with a phone opens that asset's page. If you are signed out, PMT asks you to sign in first, and then takes you straight to the asset, not to the Dashboard.

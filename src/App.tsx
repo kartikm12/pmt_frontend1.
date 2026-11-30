@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { BrowserRouter as Router, Routes, Route, Navigate, Link } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate, Link, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
 import { MainLayout } from "./components/layout/MainLayout";
 import { Login } from "./pages/Login";
@@ -17,13 +17,26 @@ import { NavigationProvider } from "./context/NavigationContext";
 import { SocketProvider, useSocket } from "./context/SocketContext";
 import { NotificationProvider } from "./context/NotificationContext";
 import { toast } from "sonner";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { PageLoader } from "@/components/ui/PageLoader";
+
+/**
+ * The page a signed-out person was trying to open (a scanned asset label, a link in an email) is kept while
+ * they sign in, so they land there and not on the Dashboard. Only an address inside this app counts.
+ */
+export function safeDestination(from: unknown): string {
+  return typeof from === "string" && from.startsWith("/") && !from.startsWith("//") && !from.startsWith("/login") ? from : "/";
+}
 
 function AppRoutes() {
   const { currentUser, logout, isLoading } = useAuth();
   const { socket } = useSocket();
   const isAuthenticated = !!currentUser;
+  const location = useLocation();
+  // Pressing Sign out is not "going somewhere": the next person to sign in starts at the Dashboard
+  const signedOutOnPurpose = useRef(false);
+  useEffect(() => { if (isAuthenticated) signedOutOnPurpose.current = false; }, [isAuthenticated]);
+  const signOut = () => { signedOutOnPurpose.current = true; logout(); };
 
 
 
@@ -38,7 +51,7 @@ function AppRoutes() {
       <Route 
         path="/login" 
         element={
-          isAuthenticated ? <Navigate to="/" replace /> : <Login />
+          isAuthenticated ? <Navigate to={safeDestination((location.state as { from?: string } | null)?.from)} replace /> : <Login />
         } 
       />
       {/* Password reset works signed in or out: the link comes from an email */}
@@ -47,7 +60,13 @@ function AppRoutes() {
       <Route 
         path="/" 
         element={
-          isAuthenticated ? <MainLayout onLogout={logout} /> : <Navigate to="/login" replace />
+          isAuthenticated ? <MainLayout onLogout={signOut} /> : (
+            <Navigate
+              to="/login"
+              replace
+              state={signedOutOnPurpose.current || location.pathname === "/" ? undefined : { from: `${location.pathname}${location.search}${location.hash}` }}
+            />
+          )
         }
       >
         <Route index element={<Dashboard />} />

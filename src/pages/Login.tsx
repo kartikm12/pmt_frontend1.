@@ -5,7 +5,7 @@ import { Logo } from "@/components/ui/Logo";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
 import { isEmail } from "@/lib/utils";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export function Login() {
   const [mode, setMode] = useState<"login" | "register">("login");
@@ -15,6 +15,9 @@ export function Login() {
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { login, register } = useAuth();
+  // Set when a signed-out person opened a page directly (for example by scanning an asset label)
+  const wantedPage = (useLocation().state as { from?: string } | null)?.from ?? "";
+  const wantedWhat = wantedPage.startsWith("/assets/") ? "this asset" : wantedPage.startsWith("/tasks/") ? "this task" : wantedPage.startsWith("/projects/") ? "this project" : wantedPage ? "that page" : "";
 
   useEffect(() => {
     const notice = sessionStorage.getItem("auth_notice");
@@ -80,7 +83,7 @@ export function Login() {
             {mode === "login" ? "Welcome back" : "Create your workspace account"}
           </h2>
           <p className="text-zinc-500 dark:text-zinc-400 mt-2 font-medium">
-            {mode === "login" && "Sign in with your Login Credentials."}
+            {mode === "login" && (wantedWhat ? `Sign in to open ${wantedWhat}.` : "Sign in with your Login Credentials.")}
           </p>
         </motion.div>
 
@@ -169,7 +172,7 @@ export function Login() {
             disabled={isSubmitting}
             className="flex w-full justify-center items-center gap-2 btn-primary py-3.5 px-4 text-sm font-bold disabled:opacity-70"
           >
-            {isSubmitting ? "Please wait..." : mode === "login" ? "Sign in to Dashboard" : "Create Account"}
+            {isSubmitting ? "Please wait..." : mode === "login" ? (wantedWhat ? "Sign in and continue" : "Sign in to Dashboard") : "Create Account"}
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>
