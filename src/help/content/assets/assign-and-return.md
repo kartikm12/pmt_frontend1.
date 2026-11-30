@@ -11,7 +11,7 @@ keywords: assign, give, hand, return, take back, stock, assignee
 
 ![Assign](1-assign.webp "Pick the person; their projects follow")
 
-1. Open the asset and click **Assign**.
+1. Open the asset and click **Assign**. A form opens.
 2. Pick the person [[1]]. The project list shows only their projects; with one project, it's picked for you.
 3. Pick the **Condition when assigned** [[2]] and click **Assign**.
 
