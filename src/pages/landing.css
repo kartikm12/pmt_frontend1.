@@ -23,7 +23,7 @@
 .lp .sub{margin-top:24px;font-size:20px;line-height:1.45;max-width:30ch;color:rgba(255,255,255,.92)}
 .lp .cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
 .lp .stage{position:relative;height:500px}
-.lp .hint{position:absolute;left:0;bottom:-6px}
+.lp .hint{position:absolute;left:0;bottom:-34px}
 .lp .tag{position:absolute;width:270px;background:var(--paper);color:var(--ink);border-radius:18px;padding:22px 22px 20px 56px;box-shadow:0 18px 40px rgba(60,10,0,.35);cursor:grab;touch-action:none;user-select:none;will-change:transform}
 .lp .tag:active{cursor:grabbing}
 .lp .tag::before{content:"";position:absolute;left:20px;top:22px;width:18px;height:18px;border-radius:50%;background:var(--o);box-shadow:inset 0 0 0 5px var(--o),inset 0 0 0 20px #fff0}
@@ -97,7 +97,7 @@
 .lp .rev.in{opacity:1;transform:none}
 @media(max-width:860px){.lp nav .links{display:none}
 .lp .hero .wrap{grid-template-columns:1fr}
-.lp .stage{height:420px}
+.lp .stage{height:470px}
 .lp .tag{width:236px}
 .lp .three, .lp .cols, .lp .rolebox{grid-template-columns:1fr}
 .lp .card3{min-height:0;gap:60px}
@@ -122,4 +122,11 @@
 .lp .frame-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.02);transition:opacity .45s,transform .6s}
 .lp .frame-img img.on{opacity:1;transform:none}
 .lp .shot-text{margin-top:22px;font-size:19px;max-width:52ch;color:var(--mut);min-height:3em}
-@media(max-width:860px){.lp .frame-img{aspect-ratio:4/3}.lp .frame-img img{object-position:left top}}
+@media(max-width:860px){
+.lp .frame-img{aspect-ratio:4/3}
+.lp .frame-img img{inset:auto;top:0;left:-36%;width:190%;max-width:none;height:auto;object-fit:fill}
+.lp .seg{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+.lp .seg button{padding:12px 10px}
+.lp .col{min-height:150px}
+.lp .shot-text{font-size:17px}
+}

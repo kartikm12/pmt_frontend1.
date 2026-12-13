@@ -64,9 +64,9 @@ function go(id: string) {
 // Three tags in the hero that can be grabbed, thrown, and bounce off the walls
 type Tag = { x: number; y: number; r: number; vx: number; vy: number; drag: boolean };
 const TAGS = [
-  { kind: "Project · Website relaunch", title: "12 of 18 tasks done", label: "Due", value: "Fri 20 Dec", x: 10, y: 20, r: -5 },
+  { kind: "Project", title: "Website relaunch", label: "Done", value: "12 of 18 tasks", x: 10, y: 20, r: -5 },
   { kind: "Task · Due today", title: "Client proposal", label: "Owner", value: "Meera", pill: "late", x: 120, y: 165, r: 4 },
-  { kind: "Repeats · Every Monday", title: "Weekly stock check", label: "Next", value: "Mon 9:00", pill: "dark", x: 20, y: 310, r: -2 },
+  { kind: "Repeats weekly", title: "Weekly stock check", label: "Next", value: "Mon 9:00", pill: "dark", x: 20, y: 310, r: -2 },
 ];
 
 export function Landing() {
@@ -242,7 +242,7 @@ export function Landing() {
                 <div className="row"><span>{t.label}</span><span>{t.value} {t.pill === "late" && <i className="pill l">late</i>}{t.pill === "dark" && <i className="pill">repeats</i>}</span></div>
               </div>
             ))}
-            <span className="hint mono" style={{ opacity: 0.8 }}>&larr; grab and throw the tags</span>
+            <span className="hint mono" style={{ opacity: 0.8 }}>Grab and throw the tags</span>
           </div>
         </div>
       </header>
@@ -289,8 +289,8 @@ export function Landing() {
 
       <section className="pad shots" id="real">
         <div className="wrap">
-          <p className="mono" style={{ color: "var(--o)", marginBottom: 18 }}>The real thing</p>
-          <h2 className="rev">This is the app. Not a mock-up.</h2>
+          <p className="mono" style={{ color: "var(--o)", marginBottom: 18 }}>The app</p>
+          <h2 className="rev">See what you get.</h2>
           <div className="seg shotseg" role="tablist">
             {SCREENS.map((x, i) => (
               <button key={x.name} role="tab" aria-selected={i === screen} className={i === screen ? "on" : ""} onClick={() => setScreen(i)}>{x.name}</button>
