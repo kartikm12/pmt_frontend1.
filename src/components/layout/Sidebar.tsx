@@ -18,7 +18,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { isManager } from "@/utils/roleUtils";
 import { cn } from "@/lib/utils";
-import companyLogo from "@/entrolabscropped.png";
+import { Logo } from "@/components/ui/Logo";
 
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/" },
@@ -63,11 +63,7 @@ export function Sidebar({ isOpen, onClose, onLogout }: SidebarProps) {
         isOpen ? "translate-x-0" : "-translate-x-full"
       )}>
         <div className="relative flex min-h-24 items-center justify-center border-b border-slate-800 px-6 py-5">
-          <img
-            src={companyLogo}
-            alt="Entro Labs"
-            className="h-12 w-auto max-w-[170px] object-contain"
-          />
+          <Logo size="sm" onDark tagline className="p-0" />
           <button
             onClick={onClose}
             className="absolute right-4 top-1/2 -translate-y-1/2 lg:hidden p-2 text-slate-400 hover:text-white transition-colors"

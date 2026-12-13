@@ -68,24 +68,25 @@ export function Login() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center font-sans overflow-hidden selection:bg-sky-100 relative p-8 transition-colors bg-slate-50 dark:bg-slate-950">
-      <div className="max-w-md w-full mx-auto flex flex-col items-center card p-10 relative z-10">
-        <div className="mb-8">
-          <Logo size="md" variant="black" />
-        </div>
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="mb-10 text-center"
-        >
-          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white tracking-tight">
-            {mode === "login" ? "Welcome back" : "Create your workspace account"}
-          </h2>
-          <p className="text-zinc-500 dark:text-zinc-400 mt-2 font-medium">
-            {mode === "login" && (wantedWhat ? `Sign in to open ${wantedWhat}.` : "Sign in with your Login Credentials.")}
-          </p>
-        </motion.div>
+    <div className="min-h-screen grid lg:grid-cols-[1.05fr_1fr] font-sans selection:bg-orange-100 transition-colors bg-[#f6f3ec] dark:bg-slate-950">
+      <BrandPanel />
+
+      <div className="relative flex flex-col items-center justify-center px-6 py-12 sm:px-12">
+        <div className="w-full max-w-sm">
+          <div className="lg:hidden mb-10 flex justify-center">
+            <Logo size="md" variant="black" tagline />
+          </div>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="mb-8">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-orange-600 dark:text-orange-400 mb-3">
+              {mode === "login" ? "Sign in" : "New account"}
+            </p>
+            <h2 className="text-4xl font-extrabold text-[#121212] dark:text-white tracking-tight leading-tight">
+              {mode === "login" ? "Welcome back" : "Create your workspace account"}
+            </h2>
+            <p className="text-zinc-600 dark:text-zinc-400 mt-3">
+              {mode === "login" && (wantedWhat ? `Sign in to open ${wantedWhat}.` : "Sign in with your login credentials.")}
+            </p>
+          </motion.div>
 
         <form className="space-y-5 w-full" onSubmit={handleSubmit} noValidate>
           {mode === "register" && (
@@ -187,11 +188,56 @@ export function Login() {
         >
           {mode === "login" ? "Need an account? Register" : "Already have an account? Sign in"}
         </button>
-      </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.2em] font-bold text-zinc-400 w-full text-center">
-        &copy; 2026 Entro Labs IT Solutions • All rights reserved
+        <p className="mt-12 text-[10px] uppercase tracking-[0.2em] font-bold text-zinc-400 text-center">
+          &copy; 2026 Trackora • All rights reserved
+        </p>
+        </div>
       </div>
     </div>
+  );
+}
+
+// Left side (large screens only): the brand and what the product does, in plain words
+function BrandPanel() {
+  return (
+    <aside className="hidden lg:flex relative flex-col justify-between overflow-hidden bg-gradient-to-br from-[#ff7b3a] to-[#e03d08] p-14 text-white">
+      {/* a huge faint arrow in the corner: the logo's shape, used as a pattern */}
+      <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute -right-24 -bottom-24 h-[34rem] w-[34rem] opacity-[0.10]">
+        <path d="M30 31L47 50L30 69" fill="none" stroke="#fff" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M52 24L74 50L52 76" fill="none" stroke="#fff" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+
+      <div className="relative flex items-center gap-3">
+        <div className="h-10 w-10 rounded-xl bg-white grid place-items-center">
+          <svg viewBox="0 0 100 100" className="h-7 w-7" aria-hidden>
+            <path d="M30 31L47 50L30 69" fill="none" stroke="#f2470f" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" opacity=".6" />
+            <path d="M52 24L74 50L52 76" fill="none" stroke="#f2470f" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <span className="text-2xl font-bold tracking-tight">Trackora</span>
+      </div>
+
+      <div className="relative">
+        <h1 className="text-5xl xl:text-6xl font-extrabold leading-[1.02] tracking-tight">
+          Know where
+          <br />
+          everything is.
+        </h1>
+        <p className="mt-5 max-w-md text-lg text-white/85">Tasks, projects and company assets, moving forward in one clear line.</p>
+        <ul className="mt-10 max-w-md space-y-3 text-lg font-semibold">
+          {["Plan projects and tasks", "Track every company asset", "See who has what, instantly"].map((line) => (
+            <li key={line} className="flex items-center gap-3">
+              <svg viewBox="0 0 100 100" className="h-5 w-5 shrink-0" aria-hidden>
+                <path d="M34 22L62 50L34 78" fill="none" stroke="#fff" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {line}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <p className="relative font-mono text-[11px] uppercase tracking-[0.28em] text-white/70">An eye on everything</p>
+    </aside>
   );
 }

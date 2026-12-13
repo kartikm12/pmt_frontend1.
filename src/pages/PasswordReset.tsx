@@ -9,7 +9,7 @@ function Card({ title, subtitle, children }: { title: string; subtitle: string; 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-8 bg-slate-50 dark:bg-slate-950">
       <div className="max-w-md w-full mx-auto flex flex-col items-center card p-10">
-        <div className="mb-8"><Logo size="md" variant="black" /></div>
+        <div className="mb-8"><Logo size="md" variant="black" tagline /></div>
         <h1 className="text-2xl font-bold text-zinc-900 dark:text-white text-center">{title}</h1>
         <p className="text-zinc-500 dark:text-zinc-400 mt-2 mb-8 text-center">{subtitle}</p>
         {children}

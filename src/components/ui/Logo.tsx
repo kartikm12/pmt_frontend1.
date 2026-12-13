@@ -1,33 +1,44 @@
 import React from "react";
 import { cn } from "@/lib/utils";
-import companyLogo from "@/entrolabscropped.png";
-import companyLogoBlack from "@/logo-black.png";
+import { TrackoraMark } from "@/components/ui/TrackoraMark";
+
+export const PRODUCT_NAME = "Trackora";
+export const PRODUCT_TAGLINE = "An eye on everything";
 
 interface LogoProps {
   className?: string;
   size?: "sm" | "md" | "lg";
+  // true = the logo sits on a dark background (the sidebar), so "Track" is drawn in white
+  onDark?: boolean;
+  // true = also show "An eye on everything" under the name
+  tagline?: boolean;
+  // kept so older call sites keep working; the logo now switches by itself for dark mode
   light?: boolean;
   variant?: "default" | "black";
 }
 
-export function Logo({ className, size = "md", light = false, variant = "default" }: LogoProps) {
-  const sizeClasses = {
-    sm: "h-8",
-    md: "h-12",
-    lg: "h-20"
-  };
+const SIZES = {
+  sm: { mark: "h-9", name: "text-xl", line: "text-[8px]" },
+  md: { mark: "h-12", name: "text-3xl", line: "text-[10px]" },
+  lg: { mark: "h-20", name: "text-5xl", line: "text-xs" },
+};
 
-  const imgClass = cn("w-auto max-w-[220px] object-contain", light ? "invert" : "", sizeClasses[size]);
+export function Logo({ className, size = "md", onDark = false, tagline = false, variant }: LogoProps) {
+  const s = SIZES[size];
+  // Login pages follow the theme (black on white, white on dark); the sidebar is always dark
+  const trackColour = onDark ? "text-white" : "text-[#121212] dark:text-white";
   return (
-    <div className={cn("flex items-center justify-center p-2", className)}>
-      {variant === "black" ? (
-        <>
-          {/* The black logo vanishes on a dark background: dark theme shows the white one (as the sidebar does) */}
-          <img src={companyLogoBlack} alt="Entro Labs" data-logo="light-theme" className={cn(imgClass, "dark:hidden")} />
-          <img src={companyLogo} alt="Entro Labs" data-logo="dark-theme" className={cn(imgClass, "hidden dark:block")} />
-        </>
-      ) : (
-        <img src={companyLogo} alt="Entro Labs" className={imgClass} />
+    <div className={cn("flex flex-col items-center justify-center p-2", className)} data-logo={variant ?? "brand"}>
+      <div className="flex items-center gap-3">
+        <TrackoraMark className={cn(s.mark, "w-auto")} />
+        <span className={cn("font-bold leading-none tracking-tight", s.name, trackColour)}>
+          Track<span className="text-[#f2470f] dark:text-[#ff7b3a]">ora</span>
+        </span>
+      </div>
+      {tagline && (
+        <span className={cn("mt-1.5 font-semibold uppercase tracking-[0.28em] text-slate-500 dark:text-slate-400", s.line, onDark && "text-slate-400")}>
+          {PRODUCT_TAGLINE}
+        </span>
       )}
     </div>
   );

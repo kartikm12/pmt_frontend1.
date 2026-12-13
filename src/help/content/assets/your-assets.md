@@ -24,5 +24,5 @@ When something is assigned to you it says **Not confirmed** [[1]]. Once you have
 3. Click **Send report** [[3]]. Your manager gets a notification and an email.
 
 :::note Giving it back
-To return something, talk to your manager. They record the return in PMT.
+To return something, talk to your manager. They record the return in Trackora.
 :::

@@ -6,7 +6,7 @@ export const MAX_COMMENT_FILES = 5;
 // Why a file can't be uploaded, or null when it can
 export function fileProblem(file: File, several = false): string | null {
   const ext = file.name.includes(".") ? `.${file.name.split(".").pop()!.toLowerCase()}` : "";
-  if (!ACCEPTED_FILES.split(",").includes(ext)) return `"${file.name}" isn't a file type PMT accepts`;
+  if (!ACCEPTED_FILES.split(",").includes(ext)) return `"${file.name}" isn't a file type Trackora accepts`;
   if (file.size > MAX_FILE_BYTES) return several ? `"${file.name}" is over the 10 MB limit` : "File size exceeds the 10 MB limit";
   if (!file.size) return `"${file.name}" is empty`;
   return null;

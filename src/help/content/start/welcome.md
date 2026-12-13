@@ -1,13 +1,13 @@
 ---
-title: Welcome to PMT
-summary: What PMT is for, and the parts of the screen you'll use every day.
+title: Welcome to Trackora
+summary: What Trackora is for, and the parts of the screen you'll use every day.
 who: everyone
 minutes: 2
 app: /
 appLabel: the Dashboard
 keywords: start, begin, new, menu, overview, layout, dark mode, theme
 ---
-PMT is where your company plans projects, shares out the work and keeps track of company laptops and phones. Everyone sees the same live picture: when someone moves a task, you see it straight away.
+Trackora is where your company plans projects, shares out the work and keeps track of company laptops and phones. Everyone sees the same live picture: when someone moves a task, you see it straight away.
 
 ## The parts of the screen
 

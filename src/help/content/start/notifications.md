@@ -7,7 +7,7 @@ app: /notifications
 appLabel: Notifications
 keywords: bell, alerts, mentions, unread, email, mark as read
 ---
-PMT tells you when something needs you: a task is assigned to you, someone mentions you with **@**, a deadline is close or passed, or (for managers) someone signs up or reports a problem with a laptop.
+Trackora tells you when something needs you: a task is assigned to you, someone mentions you with **@**, a deadline is close or passed, or (for managers) someone signs up or reports a problem with a laptop.
 
 ## 1. The bell
 

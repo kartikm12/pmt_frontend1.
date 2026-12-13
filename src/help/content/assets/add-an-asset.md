@@ -21,6 +21,6 @@ On **Assets**, click **Add asset**.
 
 ![Add asset, warranty and assigning](2-warranty.webp "Pick the warranty period in months")
 
-1. **Purchase date** and **Warranty period** [[1]] (No warranty, or 3 months to 5 years). PMT shows the date it ends and reminds managers before it does.
+1. **Purchase date** and **Warranty period** [[1]] (No warranty, or 3 months to 5 years). Trackora shows the date it ends and reminds managers before it does.
 2. **Keep in stock**, or **Assign to someone** [[2]]. When assigning, pick the person, their project (only their projects are listed) and the condition it's given in.
 3. Click **Save asset**.

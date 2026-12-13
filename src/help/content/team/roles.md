@@ -13,7 +13,7 @@ keywords: role, admin, manager, project manager, developer, designer, tester, pe
 | --- | --- |
 | **Admin** | Everything, including project rules, the Audit log, and retiring or deleting assets |
 | **Manager**, **Project Manager** | Create projects, manage every project, add and approve people, the asset register (for people who report to them), Recently deleted |
-| **Developer**, **Designer**, **Tester**, **Support Engineer**, **Business Analyst**, **Team Member** | Work on the projects and tasks they're part of. All the same in PMT: the name just says what they do |
+| **Developer**, **Designer**, **Tester**, **Support Engineer**, **Business Analyst**, **Team Member** | Work on the projects and tasks they're part of. All the same in Trackora: the name just says what they do |
 
 Inside one project, anyone can also be made that project's Manager: see [The project team and project roles](/help/projects/project-team).
 

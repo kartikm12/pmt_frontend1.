@@ -37,5 +37,5 @@ You can be signed in on one device at a time. Signing in somewhere else signs yo
 :::
 
 :::faq It says "The server is busy right now"
-PMT couldn't reach its database for a moment. Wait a few seconds and try again. Your password is fine.
+Trackora couldn't reach its database for a moment. Wait a few seconds and try again. Your password is fine.
 :::

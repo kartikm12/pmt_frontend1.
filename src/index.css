@@ -17,6 +17,21 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Trackora brand: the app's accent. Every "indigo" class in the app now draws this orange scale, so buttons,
+     links, focus rings and highlights all match the logo (#f2470f is the logo orange). 600 is deep enough for
+     white button text to stay readable. */
+  --color-indigo-50: #fff4ee;
+  --color-indigo-100: #ffe5d5;
+  --color-indigo-200: #ffc9aa;
+  --color-indigo-300: #ffa273;
+  --color-indigo-400: #ff7b3a;
+  --color-indigo-500: #f2470f;
+  --color-indigo-600: #d93a06;
+  --color-indigo-700: #b02f05;
+  --color-indigo-800: #8a270a;
+  --color-indigo-900: #6e230d;
+  --color-indigo-950: #3b0f04;
 }
 
 @layer base {

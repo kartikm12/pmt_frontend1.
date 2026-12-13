@@ -14,4 +14,4 @@ keywords: reports to, manager, hierarchy, line manager, assets visibility
 - A yellow notice [[1]] tells you how many people don't report to anyone yet. Until you set it, only Admins see their assets.
 - Each person's manager shows under their name [[2]].
 
-To set it, click **⋮ → Edit Member** on the person's row, pick **Reports to**, and click **Update Member**. PMT won't let two people report to each other.
+To set it, click **⋮ → Edit Member** on the person's row, pick **Reports to**, and click **Update Member**. Trackora won't let two people report to each other.

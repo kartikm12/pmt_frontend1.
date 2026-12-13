@@ -132,7 +132,7 @@ export function QRCodeModal(props: QRCodeModalProps) {
         </head>
         <body>
           <div class="label-card">
-            <div class="company">ENTRO LABS IT SOLUTIONS</div>
+            <div class="company">TRACKORA</div>
             <img class="qr-img" src="${dataUrl}" alt="${assetTag}" />
             <div class="tag">${assetTag}</div>
             <div class="name">${assetName}</div>
@@ -181,7 +181,7 @@ export function QRCodeModal(props: QRCodeModalProps) {
             className="w-full max-w-xs bg-slate-50 dark:bg-slate-800/60 p-6 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center text-center shadow-inner"
           >
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-1">
-              Entro Labs IT Solutions
+              Trackora
             </span>
             {dataUrl ? (
               <img

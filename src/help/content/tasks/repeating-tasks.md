@@ -13,6 +13,6 @@ keywords: repeat, recurring, weekly, daily, monthly, routine
 2. Pick how often [[2]]: every day, every weekday, every week, every 2 weeks or every month.
 3. Save the task.
 
-When you finish the task, PMT creates the next one with the next due date, for the same people. A repeating task shows a small **Weekly** (or similar) tag on its card.
+When you finish the task, Trackora creates the next one with the next due date, for the same people. A repeating task shows a small **Weekly** (or similar) tag on its card.
 
 To stop it, edit the task and set **Repeat** to *Doesn't repeat*.

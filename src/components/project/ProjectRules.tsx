@@ -271,7 +271,7 @@ export function ProjectRules({ projectId, columns, people, canManage, closed }: 
           <div>
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">Rules</h2>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-              {editable ? "Let the board do routine steps for you: when something happens to a task, PMT does what you set." : closed ? "This project is closed, so its rules don't run and can't be changed." : "Project managers set these up. They run on their own when tasks change."}
+              {editable ? "Let the board do routine steps for you: when something happens to a task, Trackora does what you set." : closed ? "This project is closed, so its rules don't run and can't be changed." : "Project managers set these up. They run on their own when tasks change."}
             </p>
           </div>
           {editable && !editing && (

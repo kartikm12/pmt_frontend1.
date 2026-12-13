@@ -22,7 +22,7 @@ Go to **Team** and click **Add Member**.
 5. Click **Add Member**.
 
 :::warning Give them the password yourself
-PMT doesn't email the new person. Tell them their email and temporary password, and ask them to change it in **Settings → Password** after they sign in.
+Trackora doesn't email the new person. Tell them their email and temporary password, and ask them to change it in **Settings → Password** after they sign in.
 :::
 
 Colleagues can also sign up themselves; then you approve them. See [Approve sign-ups](/help/team/approve-sign-ups).

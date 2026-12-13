@@ -134,7 +134,7 @@ function HelpHome({ reader }: { reader: Reader }) {
     <div className="space-y-6" data-help-home>
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Help</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">How to use PMT, step by step, with pictures of the real screens. You see the guides for what your role can do.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">How to use Trackora, step by step, with pictures of the real screens. You see the guides for what your role can do.</p>
       </div>
       <div className="lg:hidden"><HelpSearchBox reader={reader} /></div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -206,7 +206,7 @@ function HelpArticle({ reader, section, slug }: { reader: Reader; section: strin
     return (
       <div className="card p-8 text-center" data-help-not-for-you>
         <p className="font-semibold text-slate-800 dark:text-slate-100">This guide is for {WHO_LABEL[page.who]}</p>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">It explains something your role can't do in PMT. Ask your manager if you need it done.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">It explains something your role can't do in Trackora. Ask your manager if you need it done.</p>
         <Link to="/help" className="btn-secondary inline-flex px-4 py-2 text-sm mt-4">Help for your role</Link>
       </div>
     );
