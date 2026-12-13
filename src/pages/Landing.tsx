@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { LiveDemo } from "./LiveDemo";
 import { Link } from "react-router-dom";
 import dashboardImg from "@/assets/landing/dashboard.webp";
 import boardImg from "@/assets/landing/board.webp";
@@ -251,6 +252,14 @@ export function Landing() {
         <div>{Array.from({ length: 4 }, (_, k) => MARQUEE.map((w) => <React.Fragment key={`${k}${w}`}>{w}<em>&rsaquo;&rsaquo;</em></React.Fragment>))}</div>
       </div>
 
+      <section className="pad" id="demo">
+        <div className="wrap">
+          <p className="mono" style={{ color: "var(--o)", marginBottom: 18 }}>How it works</p>
+          <h2 className="rev">Tasks, projects and assets in one place.</h2>
+          <LiveDemo />
+        </div>
+      </section>
+
       <section className="pad" id="three">
         <div className="wrap">
           <p className="mono" style={{ color: "var(--o)", marginBottom: 18 }}>What it does</p>
@@ -364,10 +373,34 @@ export function Landing() {
       <section className="end">
         <div className="wrap">
           <h2>An eye on everything.</h2>
-          <Link className="btn o" to="/login">Sign in to Trackora &rarr;</Link>
-          <footer className="mono">&copy; 2026 Trackora · All rights reserved</footer>
+          <p className="end-sub">Tasks, projects and company assets, in one place your whole team can read at a glance.</p>
+          <Link className="btn w" to="/login">Sign in to Trackora &rarr;</Link>
         </div>
       </section>
+
+      <footer className="foot">
+        <div className="wrap foot-in">
+          <div className="foot-brand">
+            <a className="brand" href="#top" onClick={(e) => { e.preventDefault(); go("top"); }}><svg><use href="#lp-mk" /></svg>Trackora</a>
+            <p>An eye on everything.</p>
+          </div>
+          <div className="foot-links" role="navigation" aria-label="Footer">
+            <div>
+              <h5 className="mono">Product</h5>
+              <a href="#three" onClick={(e) => { e.preventDefault(); go("three"); }}>What it does</a>
+              <a href="#demo" onClick={(e) => { e.preventDefault(); go("demo"); }}>How it works</a>
+              <a href="#real" onClick={(e) => { e.preventDefault(); go("real"); }}>The app</a>
+              <a href="#roles" onClick={(e) => { e.preventDefault(); go("roles"); }}>Who sees what</a>
+            </div>
+            <div>
+              <h5 className="mono">Get started</h5>
+              <Link to="/login">Sign in</Link>
+              <a href="#try" onClick={(e) => { e.preventDefault(); go("try"); }}>Try the board</a>
+            </div>
+          </div>
+        </div>
+        <div className="wrap foot-copy mono">&copy; 2026 Trackora &middot; All rights reserved</div>
+      </footer>
     </div>
   );
 }
