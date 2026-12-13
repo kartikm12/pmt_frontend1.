@@ -7,6 +7,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, Link, useLocation } f
 import { Toaster } from "sonner";
 import { MainLayout } from "./components/layout/MainLayout";
 import { Login } from "./pages/Login";
+import { Landing } from "./pages/Landing";
 import { ForgotPassword, ResetPassword } from "./pages/PasswordReset";
 import { Pages } from "./pages/lazyPages";
 
@@ -60,7 +61,7 @@ function AppRoutes() {
       <Route 
         path="/" 
         element={
-          isAuthenticated ? <MainLayout onLogout={signOut} /> : (
+          isAuthenticated ? <MainLayout onLogout={signOut} /> : location.pathname === "/" ? <Landing /> : (
             <Navigate
               to="/login"
               replace
