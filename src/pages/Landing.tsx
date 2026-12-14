@@ -1,10 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { LiveDemo } from "./LiveDemo";
 import { Link } from "react-router-dom";
-import dashboardImg from "@/assets/landing/dashboard.webp";
-import boardImg from "@/assets/landing/board.webp";
-import calendarImg from "@/assets/landing/calendar.webp";
-import reportsImg from "@/assets/landing/reports.webp";
 import "./landing.css";
 
 // The page a signed-out visitor sees at "/". All styles live in landing.css under the .lp class.
@@ -26,14 +22,6 @@ const STORY: [string, string][] = [
   ["Talked about", "Comments and files stay on the task. No more digging through chats to find the latest version."],
   ["Moved by a rule", "Karan drags it to Review. A rule assigns Meera and notifies her. Nobody had to remember."],
   ["Done, and counted", "It lands in Done, the project bar moves, and it shows up in this week's report and the leaderboard."],
-];
-
-// Real pictures of the running app (not drawings), so visitors see exactly what they get
-const SCREENS = [
-  { name: "Dashboard", img: dashboardImg, text: "Every project, every deadline, and what needs attention, the moment you sign in." },
-  { name: "Board", img: boardImg, text: "Cards by column, who is on each, when it is due. Drag to move; rules do the routine steps." },
-  { name: "Calendar", img: calendarImg, text: "All deadlines on one calendar, so nothing arrives as a surprise." },
-  { name: "Reports", img: reportsImg, text: "Project health, who is finishing what, and where work is piling up." },
 ];
 
 const COLUMNS = ["To do", "Doing", "Done"];
@@ -84,7 +72,6 @@ export function Landing() {
   const [over, setOver] = useState(-1);
   const dragging = useRef(-1);
   const [role, setRole] = useState(0);
-  const [screen, setScreen] = useState(0);
 
   // The landing page's own fonts load only when it opens, so the signed-in app never waits for them
   useEffect(() => {
@@ -218,7 +205,6 @@ export function Landing() {
           <div className="links">
             <a href="#three" onClick={(e) => { e.preventDefault(); go("three"); }}>What it does</a>
             <a href="#story" onClick={(e) => { e.preventDefault(); go("story"); }}>A task's day</a>
-            <a href="#real" onClick={(e) => { e.preventDefault(); go("real"); }}>The app</a>
             <a href="#try" onClick={(e) => { e.preventDefault(); go("try"); }}>Try it</a>
             <a href="#roles" onClick={(e) => { e.preventDefault(); go("roles"); }}>Who sees what</a>
           </div>
@@ -296,27 +282,6 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="pad shots" id="real">
-        <div className="wrap">
-          <p className="mono" style={{ color: "var(--o)", marginBottom: 18 }}>The app</p>
-          <h2 className="rev">See what you get.</h2>
-          <div className="seg shotseg" role="tablist">
-            {SCREENS.map((x, i) => (
-              <button key={x.name} role="tab" aria-selected={i === screen} className={i === screen ? "on" : ""} onClick={() => setScreen(i)}>{x.name}</button>
-            ))}
-          </div>
-          <div className="frame rev">
-            <div className="frame-bar"><i /><i /><i /><span className="mono">trackora</span></div>
-            <div className="frame-img">
-              {SCREENS.map((x, i) => (
-                <img key={x.name} src={x.img} alt={`${x.name} screen of Trackora`} loading="lazy" className={i === screen ? "on" : ""} />
-              ))}
-            </div>
-          </div>
-          <p className="shot-text">{SCREENS[screen].text}</p>
-        </div>
-      </section>
-
       <section className="pad" id="try">
         <div className="wrap">
           <p className="mono" style={{ color: "var(--o)", marginBottom: 18 }}>Try it</p>
@@ -374,7 +339,7 @@ export function Landing() {
         <div className="wrap">
           <h2>An eye on everything.</h2>
           <p className="end-sub">Tasks, projects and company assets, in one place your whole team can read at a glance.</p>
-          <Link className="btn w" to="/login">Sign in to Trackora &rarr;</Link>
+          <Link className="btn o" to="/login">Sign in to Trackora &rarr;</Link>
         </div>
       </section>
 
@@ -389,7 +354,6 @@ export function Landing() {
               <h5 className="mono">Product</h5>
               <a href="#three" onClick={(e) => { e.preventDefault(); go("three"); }}>What it does</a>
               <a href="#demo" onClick={(e) => { e.preventDefault(); go("demo"); }}>How it works</a>
-              <a href="#real" onClick={(e) => { e.preventDefault(); go("real"); }}>The app</a>
               <a href="#roles" onClick={(e) => { e.preventDefault(); go("roles"); }}>Who sees what</a>
             </div>
             <div>

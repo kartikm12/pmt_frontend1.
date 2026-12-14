@@ -11,22 +11,22 @@ type Task = { id: number; t: string; w: string; d: string; x: boolean; fresh?: b
 type Asset = { n: string; u: boolean };
 
 const START_TASKS: Task[] = [
-  { id: 1, t: "Send client proposal", w: "Meera", d: "Overdue", x: false },
+  { id: 1, t: "Fix login error on mobile", w: "Meera", d: "Overdue", x: false },
   { id: 2, t: "Review homepage copy", w: "Ravi", d: "Today", x: false },
-  { id: 3, t: "Weekly stock check", w: "You", d: "Tomorrow", x: false },
-  { id: 4, t: "Book photographer", w: "Meera", d: "Today", x: false },
+  { id: 3, t: "Renew SSL certificate", w: "You", d: "Tomorrow", x: false },
+  { id: 4, t: "Update pricing page", w: "Meera", d: "Today", x: false },
 ];
 const START_ASSETS: Asset[] = [
-  { n: "Laptop LT-014", u: false },
-  { n: "Camera CM-02", u: true },
-  { n: "Projector PR-07", u: false },
+  { n: "MacBook Pro · LT-014", u: false },
+  { n: "iPhone 15 · PH-02", u: true },
+  { n: "Dell monitor · MN-07", u: false },
 ];
-const NEW_TASK = "Call the printer about banners";
+const NEW_TASK = "Write release notes for v2.4";
 const STEPS = [
   { h: "Give work to anyone", p: "Write the task, pick the person and the day. They see it straight away." },
   { h: "See progress as it happens", p: "Every finished task moves the project bar and your counts. No chasing for updates." },
   { h: "Catch what is late", p: "Overdue work turns red and shows in your count, so nothing slips by quietly." },
-  { h: "Know who has what", p: "Hand a laptop, camera or any company asset to a person and see where every item is." },
+  { h: "Know who has what", p: "Hand a laptop, phone or any company asset to a person and see where every item is." },
 ];
 const PLACEHOLDER = "Type a task";
 
@@ -88,7 +88,7 @@ export function LiveDemo() {
         { ...START_TASKS[3], x: true },
       ]);
       setAssets([{ n: START_ASSETS[0].n, u: true }, START_ASSETS[1], START_ASSETS[2]]);
-      setLog(["Laptop LT-014 given to Meera", "Meera finished \"Send client proposal\"", "Meera finished \"Book photographer\""]);
+      setLog(["MacBook Pro · LT-014 given to Meera", "Meera finished \"Fix login error on mobile\"", "Meera finished \"Update pricing page\""]);
       return;
     }
     let dead = false;
@@ -143,19 +143,19 @@ export function LiveDemo() {
           setStep(1);
           await tap(boxEls.current[4], "t4");
           setTasks((t) => t.map((k) => (k.id === 4 ? { ...k, x: true, fresh: false } : { ...k, fresh: false })));
-          say('Meera finished "Book photographer"');
+          say('Meera finished "Update pricing page"');
           await sleep(1500);
 
           setStep(2);
           await tap(boxEls.current[1], "t1");
           setTasks((t) => t.map((k) => (k.id === 1 ? { ...k, x: true } : k)));
-          say('Meera finished "Send client proposal"');
+          say('Meera finished "Fix login error on mobile"');
           await sleep(1500);
 
           setStep(3);
           await tap(assetEls.current[0], "a0");
           setAssets((a) => a.map((s, i) => (i === 0 ? { ...s, u: true } : s)));
-          say("Laptop LT-014 given to Meera");
+          say("MacBook Pro · LT-014 given to Meera");
           await sleep(3200);
         }
       } catch {
