@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "@/context/ThemeContext";
 import { useAuth } from "@/context/AuthContext";
 import { useSocket } from "@/context/SocketContext";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { api } from "@/lib/api";
 import { notificationTarget } from "@/utils/notificationTarget";
 import type { Notification } from "@/lib/api-types";
@@ -199,7 +199,12 @@ export function TopBar({ onMenuClick, onSearchClick }: TopBarProps) {
           </div>
         </div>
         
-        <div className="flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 p-1 pl-3 rounded-xl transition-all text-left group border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
+        <Link
+          to="/settings"
+          aria-label="Open your profile"
+          title="Your profile"
+          className="flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 p-1 pl-3 rounded-xl transition-all text-left group border border-transparent hover:border-slate-200 dark:hover:border-slate-700 focus-visible:outline-2 focus-visible:outline-indigo-500"
+        >
           <div className="text-right hidden lg:block">
             <p className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-none group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{currentUser.name}</p>
             <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mt-1.5">{currentUser.role}</p>
@@ -208,7 +213,7 @@ export function TopBar({ onMenuClick, onSearchClick }: TopBarProps) {
             <Avatar name={currentUser.name} src={currentUser.avatar} className="w-9 h-9 rounded-full border-2 border-white dark:border-slate-800 object-cover shadow-md group-hover:scale-110 transition-transform duration-300" />
             <div className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full border-2 border-white dark:border-slate-900" />
           </div>
-        </div>
+        </Link>
       </div>
     </header>
   );
