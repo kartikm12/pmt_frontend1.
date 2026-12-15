@@ -31,15 +31,18 @@ export function Logo({ className, size = "md", onDark = false, tagline = false, 
     <div className={cn("flex flex-col items-center justify-center p-2", className)} data-logo={variant ?? "brand"}>
       <div className="flex items-center gap-3">
         <TrackoraMark className={cn(s.mark, "w-auto")} />
-        <span className={cn("font-bold leading-none tracking-tight", s.name, trackColour)}>
-          Track<span className="text-[#f2470f] dark:text-[#ff7b3a]">ora</span>
-        </span>
+        {/* the tagline sits in a column with the name, so it lines up under "Trackora" and not under the icon */}
+        <div className="flex flex-col items-start">
+          <span className={cn("font-bold leading-none tracking-tight", s.name, trackColour)}>
+            Track<span className="text-[#f2470f] dark:text-[#ff7b3a]">ora</span>
+          </span>
+          {tagline && (
+            <span className={cn("mt-1.5 whitespace-nowrap font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400", s.line, onDark && "text-slate-400")}>
+              {PRODUCT_TAGLINE}
+            </span>
+          )}
+        </div>
       </div>
-      {tagline && (
-        <span className={cn("mt-1.5 font-semibold uppercase tracking-[0.28em] text-slate-500 dark:text-slate-400", s.line, onDark && "text-slate-400")}>
-          {PRODUCT_TAGLINE}
-        </span>
-      )}
     </div>
   );
 }

@@ -346,8 +346,11 @@ export function Landing() {
       <footer className="foot">
         <div className="wrap foot-in">
           <div className="foot-brand">
-            <a className="brand" href="#top" onClick={(e) => { e.preventDefault(); go("top"); }}><svg><use href="#lp-mk" /></svg>Trackora</a>
-            <p>An eye on everything.</p>
+            <svg aria-hidden="true"><use href="#lp-mk" /></svg>
+            <div>
+              <a className="brand" href="#top" onClick={(e) => { e.preventDefault(); go("top"); }}>Trackora</a>
+              <p>An eye on everything.</p>
+            </div>
           </div>
           <div className="foot-links" role="navigation" aria-label="Footer">
             <div>

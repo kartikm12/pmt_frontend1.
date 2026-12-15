@@ -96,8 +96,9 @@
 .lp .foot{background:var(--paper);color:var(--ink);padding:56px 0 30px}
 .lp .foot-in{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
 .lp .foot .brand{color:var(--ink);font-size:22px}
-.lp .foot .brand svg{width:32px;height:32px}
-.lp .foot-brand p{margin-top:12px;color:var(--mut);font-size:15px}
+.lp .foot-brand{display:flex;align-items:center;gap:12px}
+.lp .foot-brand>svg{width:42px;height:42px;flex:none}
+.lp .foot-brand p{margin-top:4px;color:var(--mut);font-size:14px}
 .lp .foot-links{display:flex;gap:64px;position:static;padding:0;max-width:none;margin:0}
 .lp .foot-links div{display:flex;flex-direction:column;gap:10px}
 .lp .foot-links h5{color:var(--mut);margin-bottom:4px;font-weight:500}
