@@ -309,7 +309,10 @@ export function Settings() {
                     key={opt.id}
                     role="radio"
                     aria-checked={theme === opt.id}
-                    onClick={() => setTheme(opt.id)}
+                    onClick={(e) => {
+                      const r = e.currentTarget.getBoundingClientRect();
+                      setTheme(opt.id, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+                    }}
                     className={cn(
                       "flex flex-col items-center gap-2 p-5 rounded-2xl border text-sm font-bold transition-colors",
                       theme === opt.id

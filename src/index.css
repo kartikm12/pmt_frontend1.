@@ -3,6 +3,20 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Switching dark <-> light: the new theme grows out of the button as a circle (the animation itself is started in
+   ThemeContext). The browser would normally cross-fade the old and new picture; turn that off so only the circle moves. */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+/* While the circle grows, the app's own colour fades (hover/transition-colors on cards, buttons...) must not run: the
+   new picture is drawn live, so every element would re-fade inside the circle. That is slow and looks muddy. */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+/* Browsers without view transitions: colours fade for a moment instead */
+html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease, stroke .35s ease !important;
+}
+
 /* Chart tooltips follow the theme (a fixed white box went unreadable in dark mode) */
 :root { --chart-tip-bg: #ffffff; --chart-tip-fg: #0f172a; --chart-tip-border: #e2e8f0; }
 .dark { --chart-tip-bg: #0f172a; --chart-tip-fg: #e2e8f0; --chart-tip-border: #334155; }
