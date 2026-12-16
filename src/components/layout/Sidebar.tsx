@@ -62,11 +62,12 @@ export function Sidebar({ isOpen, onClose, onLogout }: SidebarProps) {
         "fixed inset-y-0 left-0 z-50 w-64 bg-[#0f172a] text-white flex flex-col h-dvh lg:h-screen transition-transform duration-300 lg:relative lg:translate-x-0 border-r border-slate-800",
         isOpen ? "translate-x-0" : "-translate-x-full"
       )}>
-        <div className="relative flex min-h-24 items-center justify-center border-b border-slate-800 px-6 py-5">
+        <div className="relative flex min-h-24 items-center justify-center border-b border-slate-800 px-4 py-6">
           <Logo size="sm" onDark tagline className="p-0" />
           <button
             onClick={onClose}
-            className="absolute right-4 top-1/2 -translate-y-1/2 lg:hidden p-2 text-slate-400 hover:text-white transition-colors"
+            aria-label="Close menu"
+            className="absolute right-2 top-2 lg:hidden p-1.5 text-slate-400 hover:text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>

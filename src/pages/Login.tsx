@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { motion } from "motion/react";
-import { Logo } from "@/components/ui/Logo";
+import { Logo, Tagline } from "@/components/ui/Logo";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
 import { isEmail } from "@/lib/utils";
@@ -209,13 +209,17 @@ function BrandPanel() {
       </svg>
 
       <div className="relative flex items-center gap-3">
-        <div className="h-10 w-10 rounded-xl bg-white grid place-items-center">
-          <svg viewBox="0 0 100 100" className="h-7 w-7" aria-hidden>
+        <div className="h-20 w-20 rounded-[1.4rem] bg-white grid place-items-center">
+          <svg viewBox="0 0 100 100" className="h-12 w-12" aria-hidden>
             <path d="M30 31L47 50L30 69" fill="none" stroke="#f2470f" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" opacity=".6" />
             <path d="M52 24L74 50L52 76" fill="none" stroke="#f2470f" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
-        <span className="text-2xl font-bold tracking-tight">Trackora</span>
+        {/* name and tagline in a column, so the tagline sits right under "Trackora" */}
+        <div className="flex flex-col items-start">
+          <span className="text-5xl font-bold leading-none tracking-tight">Trackora</span>
+          <Tagline className="text-[12px] text-white/85" />
+        </div>
       </div>
 
       <div className="relative">
@@ -237,7 +241,8 @@ function BrandPanel() {
         </ul>
       </div>
 
-      <p className="relative font-mono text-[11px] uppercase tracking-[0.28em] text-white/70">An eye on everything</p>
+      {/* keeps the headline block centred now that the tagline moved up under the logo */}
+      <div aria-hidden className="h-10" />
     </aside>
   );
 }
